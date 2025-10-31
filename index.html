@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Reviews</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .review-container {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      width: 350px;
+      text-align: center;
+      padding: 25px;
+    }
+
+    .user-img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #2196F3;
+    }
+
+    .username {
+      font-size: 18px;
+      font-weight: bold;
+      margin: 10px 0 5px;
+    }
+
+    .role {
+      color: #777;
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    .review {
+      font-style: italic;
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    .btns {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    button {
+      background-color: #2196F3;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background-color: #0b7dda;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="review-container">
+    <img src="" alt="User" class="user-img" id="user-img">
+    <div class="username" id="username">User Name</div>
+    <div class="role" id="role">Role</div>
+    <div class="review" id="review">User review goes here.</div>
+
+    <div class="btns">
+      <button id="prev">Previous</button>
+      <button id="next">Next</button>
+    </div>
+  </div>
+
+  <script>
+    // Array of user reviews
+    const reviews = [
+      {
+        name: "Sarah Ahmed",
+        role: "Web Developer",
+        img: "https://randomuser.me/api/portraits/women/44.jpg",
+        text: "This website is amazing! The interface is clean and easy to use."
+      },
+      {
+        name: "Ali Raza",
+        role: "Graphic Designer",
+        img: "https://randomuser.me/api/portraits/men/32.jpg",
+        text: "Loved the experience! Everything works perfectly."
+      },
+      {
+        name: "Ayesha Khan",
+        role: "Content Writer",
+        img: "https://randomuser.me/api/portraits/women/68.jpg",
+        text: "Very user-friendly and responsive design. Highly recommended!"
+      },
+      {
+        name: "Hamza Iqbal",
+        role: "App Developer",
+        img: "https://randomuser.me/api/portraits/men/12.jpg",
+        text: "Great support and smooth performance. I'm impressed!"
+      }
+    ];
+
+    let current = 0;
+
+    // Select elements
+    const userImg = document.getElementById('user-img');
+    const username = document.getElementById('username');
+    const role = document.getElementById('role');
+    const review = document.getElementById('review');
+
+    // Function to show review
+    function showReview(index) {
+      const item = reviews[index];
+      userImg.src = item.img;
+      username.textContent = item.name;
+      role.textContent = item.role;
+      review.textContent = item.text;
+    }
+
+    // Show first review by default
+    showReview(current);
+
+    // Next and previous buttons
+    document.getElementById('next').addEventListener('click', () => {
+      current = (current + 1) % reviews.length;
+      showReview(current);
+    });
+
+    document.getElementById('prev').addEventListener('click', () => {
+      current = (current - 1 + reviews.length) % reviews.length;
+      showReview(current);
+    });
+  </script>
+
+</body>
+</html>
